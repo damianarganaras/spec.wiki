@@ -71,3 +71,5 @@ Con `--profile test` se suman `cleto-test-proposal`, `cleto-test-apply`, `cleto-
   modelo real, `/cleto-verify` emite `GUARANTEE NOT SUSTAINED` (CRITICAL) y el archive se bloquea.
 - **Backlog**: al cerrar sesión se actualiza `aspec/backlog.md` con lo hecho, lo descartado y lo
   pendiente.
+- **Juez semántico**: `ancleto judge` (opt-in con `judge.enabled`) es **advisory** y nunca reemplaza
+  al gate del ciclo ni al archive.

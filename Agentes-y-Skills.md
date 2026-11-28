@@ -23,7 +23,7 @@
 | Comandos `/cleto-*` | 16 | `commands/*.md` |
 | Skills | 21 | `skills/<n>/SKILL.md` |
 
-Además hay `templates/` (`AGENTS.md`, `PRODUCT.md`) y `profiles/` (`general`, `test`).
+Además hay `templates/` (`AGENTS.md`, `PRODUCT.md`) y `profiles/` (`test`; `--profile` acepta `general | test`).
 
 ## Skills y commands
 

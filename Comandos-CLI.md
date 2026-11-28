@@ -44,16 +44,31 @@ ancleto specs merge --change <slug> [--dry-run] [--json]
              # Aplica el delta del change a la spec canónica (fail-closed)
 ```
 
+## Juez semántico (advisory)
+
+```bash
+ancleto judge [--json] [--require] [--dry-run] [--timeout <ms>]
+             # Señal semántica vía el binario externo jev-spec (pin jev-spec@0.4.1)
+```
+
+Es **opt-in y advisory**: solo corre con `judge.enabled: true` en `.ancletorc`; sin eso reporta
+`skipped` y sale 0. Nunca es gate de `check`, `specs merge` ni del archive. La credencial se lee solo
+de `TYPESAFE_AI_API_KEY`. `--dry-run` imprime el comando sin ejecutar el binario.
+
 ## Memoria
 
 ```bash
 ancleto memory context [--scope <project|feature|task>] [--out <archivo>]
 ancleto memory list [--type rule|decision] [--scope ...] [--all] [--json]
+ancleto memory status [--json]
+             # Estado advisory: ok / empty / no-db / uninitialized (read-only, no crea la base)
 ancleto memory doctor [--rebuild]
 ancleto memory curate [--json] [--strict]
 ancleto memory snapshot --out <archivo.db> [--force] [--json]
-ancleto memory merge --target <key> --sources <k1,k2,...> [--dry-run] [--json]
-ancleto memory consolidate [--dry-run] [--apply] [--json]
+ancleto memory merge --target <key> --sources <k1,k2,...> [--dry-run] [--force-critical] [--json]
+ancleto memory consolidate [--dry-run] [--apply] [--force-critical] [--json]
+ancleto memory repair refs --memory-key <key> [--apply] [--force-critical] [--json]
+             # Remueve solo las refs inexistentes de un nodo (dry-run por defecto)
 ancleto memory export [--out <archivo>]
 ancleto memory import <archivo> [--dry-run] [--json]
 ancleto memory gc [--dry-run] [--days N]

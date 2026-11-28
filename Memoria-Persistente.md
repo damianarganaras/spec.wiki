@@ -9,7 +9,7 @@ No hay bases vectoriales: la memoria del proyecto vive en **`.ancleto/memory.db`
 |---|---|
 | **Almacenamiento** | Reglas y decisiones con **supersesión atómica por `memory_key`**: una sola versión activa por clave. |
 | **Tools del LLM** (`ancleto mcp`) | Servidor MCP local, sin dependencias, que expone tres herramientas al IDE. |
-| **CLI** | Inspección y operaciones: `context`, `list`, `doctor`, `curate`, `snapshot`, `merge`, `consolidate`, `import`, `export`, `gc`. |
+| **CLI** | Inspección y operaciones: `context`, `list`, `status`, `doctor`, `curate`, `snapshot`, `merge`, `consolidate`, `repair refs`, `import`, `export`, `gc`. |
 
 ## Tools MCP
 
@@ -65,10 +65,13 @@ Regla: **una entrada vive en una sola memoria**. Ante la duda, va al repositorio
 ## Diagnóstico y mantenimiento
 
 ```bash
+ancleto memory status     # advisory: ok / empty / no-db / uninitialized (no crea la base)
 ancleto memory doctor     # read-only; reporta también working-context ausente/desactualizado
 ancleto memory doctor --rebuild   # único camino que escribe: reconstruye el índice FTS5
 ancleto memory curate     # refs rotas, no verificables y duplicados exactos (no escribe)
+ancleto memory repair refs --memory-key <key> [--apply]   # quita solo refs inexistentes (dry-run por defecto)
 ancleto memory snapshot --out backup.db   # copia consistente vía VACUUM INTO
 ```
 
-`.ancleto/` se ignora en `.gitignore`: es local y descartable.
+Las operaciones que pueden tocar una clave crítica (merge, consolidate, repair) aceptan
+`--force-critical`. `.ancleto/` se ignora en `.gitignore`: es local y descartable.
