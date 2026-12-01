@@ -60,4 +60,4 @@ test/               # suite node --test (*.test.js)
 docs/               # technical-discovery/ (seed) + documentación del framework
 ```
 
-> Versión documentada: **0.43.2** (ver [`package.json`](https://github.com/damianarganaras/spec/blob/main/package.json)).
+> Versión documentada: **0.44.0** (ver [`package.json`](https://github.com/damianarganaras/spec/blob/main/package.json)). Desde 0.44.0 la automatización vive en la skill `cleto-test` y la capacidad Playwright (`--with-playwright`); el perfil `test` (`--profile`) fue eliminado.
