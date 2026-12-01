@@ -55,8 +55,7 @@ Los keywords y nombres de archivos son literales en inglés; el contenido va en 
 | `/cleto-onboard` | Recorrer el ciclo completo en modo tutorial. |
 | `/cleto-transplant` | Mudar el proyecto entre máquinas (export/import). |
 
-Con `--profile test` se suman `cleto-test-proposal`, `cleto-test-apply`, `cleto-test-heal`,
-`cleto-test-coverage` y `cleto-test-archive`.
+Para test automation usá la skill `/cleto-test` (fases plan / generate / heal / coverage), que detecta la herramienta declarada por el proyecto (Playwright cuando está habilitado, o Selenium, Cypress, etc.).
 
 ## Reglas del ciclo
 

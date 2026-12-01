@@ -10,11 +10,12 @@ node src/cli/index.js <comando>
 
 ```bash
 ancleto init [--agent <nombre>] [--tier <nivel>] [--lang <codigo>] [--exclude <globs>]
-             [--with-azure] [--no-mcp] [--profile <perfil>]
+             [--with-azure] [--with-playwright] [--playwright-browser <b>] [--no-mcp]
              # Configura el proyecto (interactivo en TTY)
 
 ancleto install [--project <dir>] [--tier <nivel>] [--agent <nombre>] [--lang <codigo>]
-                [--exclude <globs>] [--no-mcp] [--with-engram] [--profile <perfil>]
+                [--exclude <globs>] [--no-mcp] [--with-engram]
+                [--with-playwright|--no-playwright] [--playwright-browser <b>]
                 # Instala agentes, skills y templates
 
 ancleto update [--project <dir>] [--global]

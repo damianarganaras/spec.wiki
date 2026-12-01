@@ -20,10 +20,10 @@
 | Asset | Cantidad | Ubicación fuente |
 |---|---|---|
 | Agentes | 10 | `agents/*.md` |
-| Comandos `/cleto-*` | 16 | `commands/*.md` |
-| Skills | 21 | `skills/<n>/SKILL.md` |
+| Comandos `/cleto-*` | 17 | `commands/*.md` |
+| Skills | 22 | `skills/<n>/SKILL.md` |
 
-Además hay `templates/` (`AGENTS.md`, `PRODUCT.md`) y `profiles/` (`test`; `--profile` acepta `general | test`).
+Además hay `templates/` (`AGENTS.md`, `PRODUCT.md`).
 
 ## Skills y commands
 
@@ -31,8 +31,9 @@ Además hay `templates/` (`AGENTS.md`, `PRODUCT.md`) y `profiles/` (`test`; `--p
 - Las **skills** contienen el procedimiento detallado (`ancleto-archive`, `ancleto-verify`,
   `ancleto-technical-discovery`, `triage-clarifier`, …) y las invoca el agente cuando la tarea
   coincide.
-- Con `--profile test` se instala un tester ampliado con workflows de planificación, generación,
-  healing y cobertura, más los comandos `cleto-test-*`.
+- La skill `cleto-test` (`/cleto-test`) es tool-agnostic: detecta la herramienta de test del proyecto
+  (Playwright, Selenium, Cypress…) y cubre planificación, generación, healing y cobertura. Playwright
+  es un adapter soportado, habilitable como capacidad con `--with-playwright`.
 
 Ver [Ciclo SDD](Ciclo-SDD) para el detalle de cada comando.
 

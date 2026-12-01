@@ -80,7 +80,7 @@ ancleto init --agent opencode --tier normal --lang es
 ancleto init --lang auto      # detecta el idioma de tus primeros mensajes
 ancleto init --exclude "**/*.test.*,**/*.png,docs"
 ancleto init --with-azure     # Azure DevOps en lugar de GitHub por defecto
-ancleto init --profile test   # perfil de test automation (Playwright)
+ancleto init --with-playwright --playwright-browser chrome  # capacidad Playwright (MCP + navegador)
 ```
 
 - **Idioma**: el contenido de `proposal.md`, `tasks.md` y `specs/` sigue `language` (`auto | es | en | pt`).

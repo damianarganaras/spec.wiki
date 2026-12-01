@@ -55,7 +55,6 @@ agents/             # 10 subagentes instalables (.md)
 commands/           # comandos /cleto-* (.md)
 skills/             # skills nativas (SKILL.md + references)
 templates/          # AGENTS.md, PRODUCT.md
-profiles/           # perfiles de instalación (test; --profile acepta general | test)
 aspec/              # config.yaml, changes/ (activos), specs/ (canónicas), backlog.md
 test/               # suite node --test (*.test.js)
 docs/               # technical-discovery/ (seed) + documentación del framework
